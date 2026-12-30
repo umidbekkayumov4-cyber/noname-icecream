@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>noname — производитель мороженого</title>
+<meta name="description" content="Производим эскимо, рожки, пломбир в вафельном стаканчике и фруктовый лёд. Делаем мороженое под вашим брендом.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff9cc0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#flavors">Перейти к ассортименту</a>
+
+<header class="hero" id="top">
+  <svg class="pour" aria-hidden="true"><path></path></svg>
+
+  <div class="bar">
+    <a class="logo" href="#top" data-brand>noname</a>
+    <nav id="menu" aria-label="Разделы">
+      <a href="#flavors">Ассортимент</a>
+      <a href="#process">Производство</a>
+      <a href="#label">Под вашим брендом</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+  </div>
+
+  <div class="word" aria-hidden="true"></div>
+
+  <div class="stage">
+    <canvas id="ice" role="img" aria-label="Эскимо на палочке, которое вращается и тает под курсором"></canvas>
+    <p class="temp" aria-hidden="true"><b id="deg">−18 °C</b><span id="hint">Наведите курсор, и оно начнёт таять</span></p>
+  </div>
+
+  <div class="intro">
+    <h1>Мороженое, которому не&nbsp;нужно имя</h1>
+    <p>Делаем эскимо, рожки и пломбир на&nbsp;своём производстве. На&nbsp;обёртке пишем только то, что внутри.</p>
+    <div class="row">
+      <a class="btn" href="#flavors">Смотреть ассортимент</a>
+      <a class="link" href="#label">Выпустить под своим брендом</a>
+    </div>
+  </div>
+
+  <fieldset class="pick">
+    <legend>Попробуйте другой вкус</legend>
+    <div id="pick"></div>
+  </fieldset>
+</header>
+
+<main>
+  <section class="flavors" id="flavors">
+    <svg class="drip" id="drip1" aria-hidden="true"><path></path></svg>
+    <div class="head">
+      <h2>Называем просто: что внутри, то и на обёртке</h2>
+      <p>Отметьте позиции, которые хотите попробовать или закупать. Они сами попадут в&nbsp;заявку.</p>
+    </div>
+    <div class="case" id="case" tabindex="0" role="group" aria-label="Ассортимент мороженого"></div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="scene">
+      <h2>Мороженое делает холод</h2>
+      <p class="big" id="big" aria-hidden="true">+85°</p>
+      <div class="steps" id="steps"></div>
+      <div class="curve">
+        <svg id="curve" aria-hidden="true"><path class="rail"></path><path class="line" pathLength="1"></path><circle r="11"></circle></svg>
+        <div class="marks" id="marks"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="label" id="label">
+    <div class="try">
+      <h2>Поставьте своё имя вместо нашего</h2>
+      <p>Выпускаем мороженое для магазинов, кафе и сетей под их брендом. Напишите название и посмотрите, как оно сядет на&nbsp;обёртку.</p>
+      <label for="own">Название вашего бренда</label>
+      <input id="own" type="text" maxlength="18" autocomplete="off" placeholder="noname">
+      <fieldset class="tones"><legend>Цвет обёртки</legend><div id="tones"></div></fieldset>
+    </div>
+    <div class="pack" id="pack">
+      <svg viewBox="0 0 720 330" role="img" aria-label="Обёртка мороженого с вашим названием">
+        <defs>
+          <linearGradient id="foil" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".16" stop-color="#fff" stop-opacity=".62"/>
+            <stop offset=".34" stop-color="#fff" stop-opacity=".06"/><stop offset=".72" stop-color="#250a24" stop-opacity=".05"/>
+            <stop offset="1" stop-color="#250a24" stop-opacity=".32"/>
+          </linearGradient>
+          <pattern id="crimp" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="4" height="9" fill="#250a24" opacity=".14"/><rect x="4" width="2" height="9" fill="#fff" opacity=".45"/></pattern>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+          <clipPath id="packclip"><path id="packpath"/></clipPath>
+        </defs>
+        <g clip-path="url(#packclip)">
+          <rect class="tone" width="720" height="330"/>
+          <rect width="720" height="330" fill="url(#foil)"/>
+          <g filter="url(#soft)" fill="none" stroke-linecap="round">
+            <path d="M74 60q60 46 128 34M74 270q70-40 120-30M646 66q-54 50-120 36M646 264q-66-46-130-30" stroke="#250a24" stroke-opacity=".22" stroke-width="9"/>
+            <path d="M74 78q60 44 120 34M646 84q-54 46-112 36" stroke="#fff" stroke-opacity=".8" stroke-width="7"/>
+          </g>
+          <rect width="58" height="330" fill="url(#crimp)"/><rect x="662" width="58" height="330" fill="url(#crimp)"/>
+        </g>
+        <text id="packname" x="360" y="176" text-anchor="middle" dominant-baseline="central">noname</text>
+        <text class="small" x="360" y="272" text-anchor="middle">мороженое 80 г</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="order" id="contacts">
+    <div>
+      <h2>Обсудим поставку</h2>
+      <p>Расскажите, что вам нужно. Ответим с&nbsp;ценами и&nbsp;условиями.</p>
+      <dl>
+        <div><dt>Телефон</dt><dd><a data-phone href="#"></a></dd></div>
+        <div><dt>Почта</dt><dd><a data-mail href="#"></a></dd></div>
+        <div><dt>Производство</dt><dd data-address></dd></div>
+      </dl>
+    </div>
+    <form id="form" novalidate>
+      <div class="chosen" id="chosen" aria-live="polite"></div>
+      <div class="two">
+        <p><label for="fname">Как к вам обращаться</label><input id="fname" name="name" type="text" autocomplete="name" required><small id="e-fname" class="err"></small></p>
+        <p><label for="fphone">Телефон</label><input id="fphone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><small id="e-fphone" class="err"></small></p>
+      </div>
+      <p><label for="fnote">Что нужно и в каком объёме</label><textarea id="fnote" name="note" rows="3"></textarea></p>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <svg class="drip" id="drip2" aria-hidden="true"><path></path></svg>
+  <div class="word" aria-hidden="true"></div>
+  <div class="foot">
+    <p>© <span id="year">2026</span> <span data-brand>noname</span></p>
+    <p>Демо-версия: тексты, составы и контакты приведены для примера.</p>
+    <a href="#top">Наверх</a>
+  </div>
+</footer>
+
+<a class="float" id="float" href="#contacts" hidden></a>
+
+<script src="config.js"></script>
+<script src="ice.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
